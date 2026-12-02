@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JTLV: your family away from home in Tel Aviv. Friday night dinners, Torah classes, events and community for young English-speaking olim.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>JTLV | Your family away from home in Tel Aviv</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#14092E;--bone:#F2EFE8;--purple:#7134EC;--lime:#D4FF3A;--line:#33225F}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone)}
+a{color:var(--lime)}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,.ss-track:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+img{max-width:100%}
+[hidden]{display:none!important}
+.ss{background:var(--ink);border-bottom:1px solid var(--line)}
+.ss-bar{max-width:1320px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ss-tabs{display:flex;gap:8px;overflow-x:auto;min-width:0;scrollbar-width:none}.ss-tabs::-webkit-scrollbar{display:none}
+.ss-tab{flex:none;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;background:transparent;color:var(--bone);border:1px solid #4A3A85;padding:11px 14px;cursor:pointer}
+.ss-tab:hover{border-color:var(--lime)}
+.ss-tab[aria-current="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.ss-nav{flex:none;display:flex;align-items:center;gap:8px}
+.ss-count{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--lime);margin-right:6px;white-space:nowrap}
+.ss-arrow{width:46px;height:46px;border:0;background:var(--purple);color:#fff;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit}
+.ss-arrow:hover{background:var(--lime);color:var(--ink)}
+#ss-pause{background:transparent;border:1px solid #4A3A85;font-size:12px}
+.ss-track{display:flex;overflow-x:auto;overflow-y:hidden;transition:height .35s ease;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ss-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center}
+.slide>div{width:100%}
+.ss-progress{height:5px;background:#2B1B5C}.ss-progress span{display:block;height:100%;width:0;background:var(--lime)}
+.tk{background:var(--purple);color:#fff;overflow:hidden;padding:14px 0;font-family:Anton,Impact,sans-serif;font-size:clamp(24px,2.4vw,34px);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;box-shadow:0 0 28px rgba(113,52,236,.75),inset 0 0 22px rgba(255,255,255,.12)}
+.tk-track{display:flex;width:max-content;animation:tk 38s linear infinite}
+.tk:hover .tk-track{animation-play-state:paused}
+.tk-group{display:flex;flex:none;align-items:center}
+.tk-item{padding:0 20px;text-shadow:0 0 14px rgba(255,255,255,.55)}.tk-star{color:var(--lime);text-shadow:0 0 12px rgba(212,255,58,.8)}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.stats{max-width:1320px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:36px 20px 36px 0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stat-n{font-family:Anton,Impact,sans-serif;font-size:clamp(52px,6vw,72px);line-height:.95}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 24px}.stat{padding:22px 14px 22px 0}.stat:nth-child(odd){border-right:1px solid var(--line)}.stat:nth-child(even){padding-left:18px}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
+.cb{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--lime);color:var(--ink);text-decoration:none;padding:10px 24px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.cb:hover{color:var(--ink)}
+.cb-scroll{overflow:hidden;min-width:0;white-space:nowrap}
+.cb-track{display:inline-flex}.cb-group{display:inline-flex;gap:18px;padding-right:18px;flex:none}
+.cb-group+.cb-group{display:none}.cb-group>span:last-child{display:none}
+.cb-btn{flex:none;background:var(--ink);color:var(--lime);padding:7px 12px;white-space:nowrap}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hd-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone);min-width:0}
+.hd-logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.hd-name{font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.04em;line-height:1}
+.hd-est{font-family:'Space Mono',monospace;font-size:11px;color:#A8A49B;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.hd-nav{display:flex;align-items:center;gap:26px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.hd-nav a{color:var(--bone);text-decoration:none;padding:14px 0}.hd-nav a:hover{color:var(--lime)}
+.hd-act{display:flex;align-items:center;gap:10px;flex:none}
+.hd-donate{background:var(--lime);color:var(--ink);text-decoration:none;padding:14px 22px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.hd-donate:hover{background:#fff;color:var(--ink)}
+.hd-menu{display:none;width:48px;height:48px;border:1px solid #4A3A85;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.hd-menu span{display:block;width:22px;height:2px;background:var(--bone)}
+.hd-drawer{display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--ink);max-height:calc(100vh - 140px);overflow-y:auto}
+.hd-drawer a{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);color:var(--bone);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.hd-drawer a span{font-family:'Space Mono',monospace;font-size:16px;color:var(--lime)}
+.hd-drawer a.hd-drawer-give{background:var(--lime);color:var(--ink)}.hd-drawer a.hd-drawer-give span{color:var(--ink)}
+@media (min-width:981px){.hd-drawer{display:none}}
+@media (max-width:980px){.hd-nav{display:none}.hd-menu{display:flex}.hd-est{display:none}.hd-in{padding:10px 16px}.hd-donate{padding:15px 18px}
+ .cb{justify-content:space-between;gap:10px;padding:8px 10px 8px 0;font-size:12px}
+ .cb-group+.cb-group{display:inline-flex}.cb-group>span:last-child{display:inline}
+ .cb-track{animation:cb 26s linear infinite}
+ .tiles{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px;-webkit-overflow-scrolling:touch}.tiles::-webkit-scrollbar{display:none}
+ .tiles>a{flex:0 0 142px;min-height:150px!important}}
+@keyframes cb{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+@media (prefers-reduced-motion:reduce){.cb-track{animation:none}}
+.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 88%;opacity:.32;filter:saturate(.9)}
+.hero-yt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.hero-yt.on{opacity:.38}
+.hero-poster{transition:opacity 1.2s ease}.vid-on .hero-poster{opacity:0}
+.hero-yt iframe{width:100%;height:100%;border:0;display:block}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,17,115,.72) 0%,rgba(113,52,236,.42) 60%,rgba(43,17,115,.5) 100%),linear-gradient(180deg,rgba(20,9,46,.35) 0%,rgba(20,9,46,0) 30%,rgba(20,9,46,.55) 100%)}
+@media (max-width:760px){.ss-bar{flex-direction:column;align-items:stretch}.ss-nav{justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #F2EFE8; background: #14092E; line-height: 1.5; overflow-x: hidden">
+
+<a class="cb" href="https://causematch.com/jtlv2026"><span class="cb-scroll"><span class="cb-track"><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span></span></span><span class="cb-btn">Give on CauseMatch →</span></a>
+<header class="hd">
+<div class="hd-in">
+<a class="hd-logo" href="#top"><img src="img/logo.png" alt="JTLV logo" width="46" height="46"><span class="hd-name">JTLV</span><span class="hd-est">Est. 2023 / Tel Aviv</span></a>
+<nav class="hd-nav" aria-label="Main"><a href="#lineup">Lineup</a><a href="#family">Shabbat</a><a href="#people">Classes</a><a href="#network">Co-work</a><a href="#story">About</a><a href="#contact">Contact</a></nav>
+<div class="hd-act"><a class="hd-donate" href="https://causematch.com/jtlv2026">Donate</a>
+<button type="button" class="hd-menu" id="hd-menu" aria-expanded="false" aria-controls="hd-drawer" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+</div>
+<nav class="hd-drawer" id="hd-drawer" aria-label="Menu" hidden><a href="#lineup">Events calendar<span aria-hidden="true">→</span></a><a href="#family">Friday dinners<span aria-hidden="true">→</span></a><a href="#people">Torah classes<span aria-hidden="true">→</span></a><a href="#soulmate">Dating events<span aria-hidden="true">→</span></a><a href="#seen">Photos<span aria-hidden="true">→</span></a><a href="#videos">Videos<span aria-hidden="true">→</span></a><a href="#connect">WhatsApp + social<span aria-hidden="true">→</span></a><a href="#story">About us<span aria-hidden="true">→</span></a><a href="#location">Location<span aria-hidden="true">→</span></a><a href="#contact">Ask the Rabbi<span aria-hidden="true">→</span></a><a class="hd-drawer-give" href="https://causematch.com/jtlv2026">How to donate<span aria-hidden="true">→</span></a></nav>
+</header>
+
+<section id="top" class="hero" style="position: relative; background: #2B1173; border-bottom: 1px solid #33225F; overflow: hidden">
+<img class="hero-poster" src="img/hev_night.jpg" alt="JTLV group at night in Hevron, hands in the air"><div class="hero-yt" id="hero-yt" aria-hidden="true"><div id="hero-yt-player"></div></div><div class="hero-shade"></div>
+<div style="position: relative; max-width: 1320px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #D4FF3A">
+<span>[ 22 Allenby St. ]</span>
+<span>[ 32.07 N / 34.77 E ]</span>
+<span>[ Open to everyone ]</span>
+</div>
+<h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(72px, 16vw, 250px); line-height: 0.86; text-transform: uppercase; letter-spacing: -0.01em">You're<br>not<br><span style="color: #D4FF3A">alone.</span></h1>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
+<p style="text-shadow: 0 2px 14px #14092E, 0 0 5px #14092E, 0 0 2px #14092E; font-weight: 600; margin: 0; font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; max-width: 520px; color: #FFFFFF">You moved across the world by yourself. That part is over. JTLV is your family away from home, in the middle of Tel Aviv.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#lineup" style="background: #D4FF3A; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 20px 30px">Pull up this Friday</a>
+<a href="#people" style="background: transparent; color: #FFFFFF; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 18px 28px; border: 2px solid #FFFFFF">Find your people</a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="tk" aria-hidden="true"><div class="tk-track"><div class="tk-group"><span class="tk-item">Find your people</span><span class="tk-star">✦</span><span class="tk-item">Your family away from home</span><span class="tk-star">✦</span><span class="tk-item">Meet your soulmate</span><span class="tk-star">✦</span><span class="tk-item">Network</span><span class="tk-star">✦</span><span class="tk-item">You're not alone</span><span class="tk-star">✦</span></div><div class="tk-group"><span class="tk-item">Find your people</span><span class="tk-star">✦</span><span class="tk-item">Your family away from home</span><span class="tk-star">✦</span><span class="tk-item">Meet your soulmate</span><span class="tk-star">✦</span><span class="tk-item">Network</span><span class="tk-star">✦</span><span class="tk-item">You're not alone</span><span class="tk-star">✦</span></div><div class="tk-group"><span class="tk-item">Find your people</span><span class="tk-star">✦</span><span class="tk-item">Your family away from home</span><span class="tk-star">✦</span><span class="tk-item">Meet your soulmate</span><span class="tk-star">✦</span><span class="tk-item">Network</span><span class="tk-star">✦</span><span class="tk-item">You're not alone</span><span class="tk-star">✦</span></div><div class="tk-group"><span class="tk-item">Find your people</span><span class="tk-star">✦</span><span class="tk-item">Your family away from home</span><span class="tk-star">✦</span><span class="tk-item">Meet your soulmate</span><span class="tk-star">✦</span><span class="tk-item">Network</span><span class="tk-star">✦</span><span class="tk-item">You're not alone</span><span class="tk-star">✦</span></div></div></div>
+
+<section aria-label="JTLV in numbers" style="border-bottom: 1px solid #33225F">
+<div class="stats">
+<div class="stat">
+<span class="stat-n">8,000</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #A8A49B">people through the door / 3 years</span>
+</div>
+<div class="stat">
+<span class="stat-n">300+</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #A8A49B">every single week</span>
+</div>
+<div class="stat">
+<span class="stat-n">20+</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #A8A49B">countries at one table</span>
+</div>
+<div class="stat">
+<span class="stat-n" style="color: #D4FF3A">20</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #A8A49B">weddings so far</span>
+</div>
+</div>
+</section>
+
+<section id="start" style="border-bottom: 1px solid #33225F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 4.6vw, 68px); line-height: 0.92">What are you here for?</h2>
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">[ Pick one / go straight there ]</span>
+</div>
+<div class="tiles" id="tiles" tabindex="0" aria-label="Quick links">
+<a href="#family" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M11 28 V14 M21 28 V14"></path><rect x="8" y="14" width="6" height="14"></rect><rect x="18" y="14" width="6" height="14"></rect><path d="M11 4 C13.5 7 13 10 11 10.5 C9 10 8.5 7 11 4 Z M21 4 C23.5 7 23 10 21 10.5 C19 10 18.500 7 21 4 Z"></path><path d="M4 28 H28"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">01</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Friday dinners TLV</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#people" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8 C12 5 7 5 3 6.500 V25 C7 23.500 12 23.500 16 26.500 C20 23.500 25 23.500 29 25 V6.500 C25 5 20 5 16 8 Z"></path><path d="M16 8 V26.500"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">02</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Torah classes</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#seen" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5 H27 L16 17 Z"></path><path d="M16 17 V27 M10 27 H22"></path><path d="M9 9.500 H23"></path><circle cx="24" cy="4" r="1.200"></circle></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">03</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Social events</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#soulmate" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M16 27 C6 20 3 15 3 10.500 C3 6.500 6 4 9.500 4 C12.500 4 14.800 5.800 16 8 C17.200 5.800 19.500 4 22.500 4 C26 4 29 6.500 29 10.500 C29 15 26 20 16 27 Z"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">04</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Dating events</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#lineup" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="24" height="22"></rect><path d="M4 12.500 H28 M10 3 V9 M22 3 V9"></path><rect x="9" y="17" width="4" height="4"></rect><path d="M18 19 H23 M18 23.500 H23"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">05</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Events calendar</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#lineup" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9 H29 V13.500 A2.500 2.500 0 0 0 29 18.500 V23 H3 V18.500 A2.500 2.500 0 0 0 3 13.500 Z"></path><path d="M20 9 V11.500 M20 14.500 V17.500 M20 20.500 V23"></path><path d="M8 14 H15 M8 18 H13"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">06</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Buy tickets</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#seen" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 H9 L11.500 6 H20.500 L23 10 H29 V26 H3 Z"></path><circle cx="16" cy="17.500" r="5"></circle></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">07</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Photos</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#videos" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6" width="26" height="20"></rect><path d="M13 11.500 L21 16 L13 20.500 Z"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">08</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Videos</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#contact" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5 H28 V22 H15 L9 28 V22 H4 Z"></path><path d="M12.800 11 C12.800 8.800 14.300 8 16 8 C17.800 8 19.200 9 19.200 10.800 C19.200 13 16 13.200 16 15.500"></path><circle cx="16" cy="18.600" r="0.700"></circle></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">09</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Ask the Rabbi</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#connect" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M16 4 A12 12 0 0 1 16 28 C13.800 28 11.800 27.400 10 26.500 L4 28 L5.600 22.200 C4.600 20.400 4 18.300 4 16 A12 12 0 0 1 16 4 Z"></path><path d="M12 11 C11.500 15 16.500 20.500 21 20.500 L22 18.500 L19.500 17 L18.300 18 C16.500 17.300 15 15.500 14.300 13.800 L15.300 12.500 L13.800 10 Z"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">10</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">WhatsApp groups</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#connect" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="7" r="4"></circle><circle cx="8" cy="16" r="4"></circle><circle cx="24" cy="25" r="4"></circle><path d="M11.500 14 L20.500 9 M11.500 18 L20.500 23"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">11</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Social media</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#story" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M16 3 L27.300 22.500 H4.700 Z"></path><path d="M16 29 L4.700 9.500 H27.300 Z"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">12</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">About us</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#location" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #1E1045; color: #F2EFE8; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#D4FF3A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M16 29 C16 29 6 18.500 6 12 A10 10 0 0 1 26 12 C26 18.500 16 29 16 29 Z"></path><circle cx="16" cy="12" r="3.500"></circle></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #D4FF3A">13</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">Location</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+<a href="#give" style="display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: 150px; padding: 16px; border: 1px solid #4A3A85; background: #D4FF3A; color: #14092E; text-decoration: none"><span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#14092E" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="13" width="24" height="15"></rect><rect x="2.500" y="8" width="27" height="5"></rect><path d="M16 8 V28"></path><path d="M16 8 C12 8 9 6.500 9 4.500 C9 2.500 13 2 16 8 C19 2 23 2.500 23 4.500 C23 6.500 20 8 16 8 Z"></path></svg><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; color: #14092E">14</span></span><span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 25px; line-height: 0.95">How to donate</span><span aria-hidden="true" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 16px">→</span></span></a>
+</div>
+</div>
+</section>
+
+<div class="ss" id="life" aria-roledescription="carousel" aria-label="Life at JTLV">
+<div class="ss-bar"><div class="ss-tabs"><button type="button" class="ss-tab" data-go="0" id="ss-tab-family">Friday dinners</button><button type="button" class="ss-tab" data-go="1" id="ss-tab-people">Find your people</button><button type="button" class="ss-tab" data-go="2" id="ss-tab-seen">Photos</button><button type="button" class="ss-tab" data-go="3" id="ss-tab-videos">Videos</button><button type="button" class="ss-tab" data-go="4" id="ss-tab-soulmate">Meet your soulmate</button><button type="button" class="ss-tab" data-go="5" id="ss-tab-network">Network</button></div>
+<div class="ss-nav"><span class="ss-count" id="ss-count">1 / 6</span><button type="button" class="ss-arrow" id="ss-prev" aria-label="Previous slide">←</button><button type="button" class="ss-arrow" id="ss-next" aria-label="Next slide">→</button><button type="button" class="ss-arrow" id="ss-pause" aria-label="Pause slideshow">❚❚</button></div></div>
+<div class="ss-track" id="ss-track" tabindex="0">
+<section class="slide" data-slide="family" id="family" style="background: #F2EFE8; color: #14092E">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #14092E; color: #F2EFE8; padding: 8px 12px">01 / Friday night</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">Your family away from <span style="color: #7134EC">home.</span></h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 520px">Your mum is 3,000 miles away. Dinner is still at ours. Candle lighting, Kabbalat Shabbat and a full table, every Friday. More than 8,000 meals served.</p>
+<a href="#lineup" style="background: #14092E; color: #F2EFE8; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 20px 30px">Save me a seat</a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="position: relative">
+<img src="img/challah.jpg" alt="Braiding challah before Shabbat" style="display: block; width: 100%; height: 460px; object-fit: cover; filter: brightness(1.02) saturate(1.04)">
+<span style="position: absolute; left: 10px; bottom: 10px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 8px">Challah bake</span>
+</div>
+<div style="position: relative; margin-top: 48px">
+<img src="img/rooftop.jpg" alt="Community dinner on the rooftop" style="display: block; width: 100%; height: 460px; object-fit: cover; filter: brightness(1.12) saturate(1.04)">
+<span style="position: absolute; left: 10px; bottom: 10px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 8px">Rooftop dinner</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-slide="people" id="people" style="background: #14092E">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #7134EC; color: #FFFFFF; padding: 8px 12px">02 / The crew</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">Find your people.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 560px; color: #FFFFFF">Classes, trips and late nights with people who get it, because they made the same move you did.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
+<div style="position: relative">
+<img src="img/hev_in.jpg" alt="JTLV group at the Cave of the Patriarchs in Hevron" style="display: block; width: 100%; height: 420px; object-fit: cover; object-position: center 78%; filter: brightness(1.03) saturate(1.04)">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #14092E; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 28px; text-transform: uppercase; line-height: 1">Trips</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; color: #A8A49B">Tzefat / Hebron / Jerusalem</span>
+</div>
+</div>
+<div style="position: relative">
+<img src="img/shiur.jpg" alt="A Torah class at JTLV" style="display: block; width: 100%; height: 420px; object-fit: cover; filter: brightness(1.12) saturate(1.04)">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #14092E; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 28px; text-transform: uppercase; line-height: 1">Torah</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; color: #A8A49B">800+ classes / every level</span>
+</div>
+</div>
+<div style="position: relative">
+<img src="img/singing.jpg" alt="JTLV members singing arm in arm at night" style="display: block; width: 100%; height: 420px; object-fit: cover; object-position: 40% 30%; filter: brightness(1.12) saturate(1.04)">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #14092E; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 28px; text-transform: uppercase; line-height: 1">Nights out</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; color: #A8A49B">Havdalah / parties / the hall</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-slide="seen" id="seen" style="background: #14092E">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 68px); line-height: 0.92; text-transform: uppercase">Seen at JTLV.</h3>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #D4FF3A">[ Photos / speakers / rooftop / parties ]</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<figure style="margin: 0; position: relative">
+<img src="img/gedale_speaking.jpg" alt="Gedale speaking at JTLV" style="display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 22%; filter: brightness(1.02) saturate(1.04)">
+<figcaption style="position: absolute; left: 10px; bottom: 10px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 8px">Gedale on the mic</figcaption>
+</figure>
+<figure style="margin: 0; position: relative">
+<img src="img/gedale_rabbi.jpg" alt="Gedale outside the JTLV center" style="display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 40%; filter: brightness(1.02) saturate(1.04)">
+<figcaption style="position: absolute; left: 10px; bottom: 10px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 8px">Gedale at 22 Allenby</figcaption>
+</figure>
+<figure style="margin: 0; position: relative">
+<img src="img/rooftop_party.jpg" alt="Friends at a JTLV rooftop party" style="display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 45%; filter: brightness(1.12) saturate(1.04)">
+<figcaption style="position: absolute; left: 10px; bottom: 10px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 8px">Rooftop nights</figcaption>
+</figure>
+<figure style="margin: 0; position: relative">
+<img src="img/dj.jpg" alt="A DJ in a blue wig at a JTLV rooftop party" style="display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 30%; filter: brightness(1.12) saturate(1.04)">
+<figcaption style="position: absolute; left: 10px; bottom: 10px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 8px">DJ sets on the roof</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="slide" data-slide="videos" id="videos" style="background: #F2EFE8; color: #14092E">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<a href="https://youtu.be/sMBtPKwRlrM" aria-label="Watch: our community in their own words" style="flex: 3 1 560px; min-width: 0; position: relative; display: block; box-shadow: 12px 12px 0 #7134EC">
+<img src="img/singing.jpg" alt="JTLV members singing arm in arm at night" style="display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 30%; filter: brightness(1.08) saturate(1.04)">
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 112px; height: 112px; border-radius: 50%; background: #D4FF3A; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(20, 9, 46, 0.35)"><svg aria-hidden="true" width="40" height="44" viewBox="0 0 40 44"><path d="M4 2 L38 22 L4 42 Z" fill="#14092E"></path></svg></span>
+<span style="position: absolute; left: 14px; bottom: 14px; background: #14092E; color: #F2EFE8; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; padding: 8px 12px">2 min / our community in their own words</span>
+</a>
+<div style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.1em; background: #14092E; color: #F2EFE8; padding: 8px 12px">Videos</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(54px, 8vw, 124px); line-height: 0.88">Press <span style="color: #7134EC">play.</span></h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 460px">Hear it from the people who walked in knowing nobody. Then watch the classes and the Friday night speeches.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://youtu.be/sMBtPKwRlrM" style="background: #14092E; color: #F2EFE8; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; padding: 20px 30px">Watch the film</a><a href="#connect" style="border: 2px solid #14092E; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; padding: 18px 28px">All videos</a></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-slide="soulmate" id="soulmate" style="background: #7134EC; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0; position: relative">
+<img src="img/wedding3.jpg" alt="A bride and groom standing under the chuppah as the blessings are read" style="display: block; width: 100%; height: 340px; object-fit: cover; object-position: center 30%; filter: brightness(1.03) saturate(1.04)">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px">
+<img src="img/chuppah.jpg" alt="A wedding under the chuppah" style="display: block; width: 100%; height: 230px; object-fit: cover; filter: brightness(1.03) saturate(1.04)">
+<img src="img/wedding2.jpg" alt="A bride and groom laughing together at their wedding" style="display: block; width: 100%; height: 230px; object-fit: cover; object-position: center 30%; filter: brightness(1.03) saturate(1.04)">
+<img src="img/baby.jpg" alt="A new father holding his newborn baby" style="display: block; width: 100%; height: 230px; object-fit: cover; object-position: center 35%; filter: brightness(1.03) saturate(1.04)">
+</div>
+<span style="position: absolute; right: -6px; top: -22px; background: #D4FF3A; color: #14092E; font-family: Anton, Impact, sans-serif; font-size: 34px; text-transform: uppercase; padding: 10px 16px; transform: rotate(5deg)">20 weddings</span>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #14092E; color: #F2EFE8; padding: 8px 12px">03 / The one</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">Meet your soulmate.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 520px">20 couples in three years. Some met at a Friday night dinner. Some were set up. All of them are building homes in Israel. The next generation is already arriving.</p>
+<p style="margin: 0; font-size: 17px; font-weight: 600; max-width: 520px; border-left: 4px solid #D4FF3A; padding-left: 14px">Dating events for singles in their 20s and 30s: Shabbat socials, singles dinners and personal introductions.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#lineup" style="background: #D4FF3A; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; padding: 20px 30px">Dating events</a><a href="#contact" style="background: #FFFFFF; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; padding: 20px 30px">Talk to the Rabbi</a></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-slide="network" id="network" style="background: #F2EFE8; color: #14092E">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #14092E; color: #F2EFE8; padding: 8px 12px">04 / Work</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">Network.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 520px">Your next job, co-founder or flatmate is probably already in the room. Co-work here by day. Meet 300 people a week from 20 countries.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#footer" style="background: #14092E; color: #F2EFE8; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 20px 30px">Grab a desk</a>
+<a href="#footer" style="color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 18px 28px; border: 2px solid #14092E">Book the hall</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<img src="img/cowork.jpg" alt="People working together at a shared table" style="display: block; width: 100%; height: 440px; object-fit: cover; filter: brightness(1.12) saturate(1.04)">
+</div>
+</div>
+</section>
+
+</div>
+<div class="ss-progress"><span id="ss-fill"></span></div>
+</div>
+
+<section id="lineup" style="border-bottom: 1px solid #33225F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #7134EC; color: #FFFFFF; padding: 8px 12px">Event calendar / Nov-Dec</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">The lineup.</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px"><a href="#lineup" style="background: #D4FF3A; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; padding: 18px 28px">Buy tickets</a><a href="#connect" style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.06em; padding: 14px 0">Join the WhatsApp groups</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid #F2EFE8">
+
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Fri 27 Nov</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Shabbat Social: 20's &amp; 30's</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; background: #7134EC; color: #FFFFFF; padding: 8px 12px">This Friday</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Tue 01 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Beyond the Mind: breathwork</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Wed 02 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Rabbi Alon Anava on Chanukah</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Fri 04 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Chanukah Shabbat Dinner</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">First night</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Sat 05 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Casino Royale: Chanukah Party</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Wed 09 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">How to manifest miracles</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Fri 11 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Mexican Friday Night Dinner</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Wed 16 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">An evening with Rabbi Tatz</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Fri 18 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Friday Night Experience</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+<a href="#footer" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #33225F; text-decoration: none; color: #F2EFE8">
+<span style="flex: none; width: 150px; font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: #D4FF3A; text-transform: uppercase">Tue 29 Dec</span>
+<span style="flex: 1 1 260px; font-family: Anton, Impact, sans-serif; font-size: 30px; text-transform: uppercase; line-height: 1.05">Beyond the Mind: breathwork</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; border: 1px solid #F2EFE8; padding: 7px 11px">Tickets →</span>
+</a>
+
+</div>
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<img src="img/calendar.jpg" alt="The full JTLV calendar for November and December" style="display: block; width: 100%; border: 1px solid #F2EFE8">
+<div style="border: 1px solid #33225F; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase">
+<span style="font-weight: 700; color: #D4FF3A; letter-spacing: 0.08em">Every week</span>
+<span>Mon / Woman's Wisdom</span>
+<span>Mon 9PM / Sushi &amp; Ethics with Rabbi Hill</span>
+<span>Thu 9PM / The Fire of Breslov</span>
+<span>Sat / Shul prayers + Kiddunch</span>
+<span>Sat sunset / Musical Havdalah</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="connect" style="border-bottom: 1px solid #33225F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.1em; background: #7134EC; color: #FFFFFF; padding: 8px 12px">Stay in the loop</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(54px, 8vw, 124px); line-height: 0.88">Get in the <span style="color: #D4FF3A">group chat.</span></h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.1em; color: #D4FF3A">Join the WhatsApp groups</span>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #25D366; color: #14092E; text-decoration: none; padding: 18px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">Events + announcements</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Join →</span></a>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #25D366; color: #14092E; text-decoration: none; padding: 18px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">Friday night dinners</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Join →</span></a>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #25D366; color: #14092E; text-decoration: none; padding: 18px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">Torah classes</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Join →</span></a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.1em; color: #D4FF3A">Follow JTLV</span>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 2px solid #F2EFE8; color: #F2EFE8; text-decoration: none; padding: 16px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">Instagram</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Follow →</span></a>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 2px solid #F2EFE8; color: #F2EFE8; text-decoration: none; padding: 16px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">Facebook</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Follow →</span></a>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 2px solid #F2EFE8; color: #F2EFE8; text-decoration: none; padding: 16px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">YouTube</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Follow →</span></a>
+<a href="#connect" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 2px solid #F2EFE8; color: #F2EFE8; text-decoration: none; padding: 16px 20px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1">TikTok</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap">Follow →</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="story" style="border-bottom: 1px solid #33225F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 300px; min-width: 0">
+<img src="img/door.jpg" alt="The entrance to JTLV at 22 Allenby Street" style="display: block; width: 100%; height: 520px; object-fit: cover; filter: brightness(1.03) saturate(1.04)">
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #7134EC; color: #FFFFFF; padding: 8px 12px">Origin story</span>
+<blockquote style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6.6vw, 104px); line-height: 0.9; text-transform: uppercase">"It's time for a job, <span style="color: #D4FF3A">not a blessing."</span></blockquote>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase; color: #A8A49B">Rav Yaakov Hillel, to Rabbi Avi Hill</p>
+<p style="margin: 0; font-size: 18px; max-width: 620px; color: #FFFFFF">Rabbi Avi Hill spent 17 years at the Jewish Learning Exchange in London. He went for a blessing and came back with a mission: "They need you there." He left his children and grandchildren in England, moved to Tel Aviv, and opened JTLV in 2023. The doors have not closed since.</p>
+</div>
+</div>
+</section>
+
+<section id="location" style="background: #7134EC; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 0.1em; background: #14092E; color: #F2EFE8; padding: 8px 12px">Location</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(54px, 8vw, 124px); line-height: 0.88">22 Allenby St. <span style="color: #D4FF3A">Tel Aviv.</span></h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 520px">The Roger Chicly Center. A few minutes from the sea, in the middle of the city.</p>
+</div>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=22+Allenby+Street+Tel+Aviv" style="display: inline-flex; align-items: center; gap: 14px; background: #D4FF3A; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: 0.06em; text-decoration: none; padding: 26px 40px; box-shadow: 8px 8px 0 #14092E">
+<svg aria-hidden="true" width="22" height="28" viewBox="0 0 22 28" fill="none" stroke="#14092E" stroke-width="2.6"><path d="M11 26 C11 26 2 16 2 10 A9 9 0 0 1 20 10 C20 16 11 26 11 26 Z"></path><circle cx="11" cy="10" r="3"></circle></svg>
+Open in Google Maps</a>
+</div>
+</section>
+
+<section id="give" style="background: #2B1173; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #14092E; color: #F2EFE8; padding: 8px 12px">Back the family</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">Nobody eats alone. $50.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 520px">$50 puts one young oleh at the Shabbat table. $1,000 hosts twenty.</p>
+<a href="https://causematch.com/jtlv2026" style="background: #D4FF3A; color: #14092E; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 22px 36px">Donate on CauseMatch</a>
+<span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.04em">causematch.com/jtlv2026</span>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; background: #14092E; color: #F2EFE8; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #D4FF3A">2026 campaign</span>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1">$313,307</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase">of $360,000</span>
+</div>
+<div role="img" aria-label="87 percent of the campaign goal raised" style="height: 18px; background: #33225F; overflow: hidden">
+<div style="width: 87%; height: 100%; background: #D4FF3A"></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #CFCBC2">US gifts are tax-deductible through the Foundation for NonProfit Advancement (EIN 93-4483629). UK gifts go through JBox, charity no. 1156599, with Gift Aid.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background: #D4FF3A; color: #14092E">
+<div style="max-width: 1320px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: #14092E; color: #D4FF3A; padding: 8px 12px">Say hi</span>
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 124px); line-height: 0.88; text-transform: uppercase">Drop us a line.</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 500; max-width: 520px">Got a question for the Rabbi? Ask it. New in town, coming for Shabbat, or want to book the hall? Email us and a real person writes back.</p>
+</div>
+<div style="flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<a href="mailto:info@jtlv.org?subject=Question%20for%20the%20Rabbi" style="display: inline-flex; align-items: center; gap: 14px; background: #14092E; color: #D4FF3A; font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: 0.06em; text-decoration: none; padding: 26px 40px; box-shadow: 8px 8px 0 #7134EC">Ask the Rabbi</a>
+<a href="mailto:info@jtlv.org?subject=Hi%20JTLV" style="display: inline-flex; align-items: center; gap: 14px; background: #7134EC; color: #FFFFFF; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; padding: 26px 40px; box-shadow: 8px 8px 0 #14092E">
+<svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#FFFFFF" stroke-width="2.4"><rect x="1.2" y="1.2" width="23.6" height="17.6"></rect><path d="M1.5 2 L13 11 L24.5 2"></path></svg>
+Email us</a>
+<span style="font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700">info@jtlv.org</span>
+</div>
+</div>
+</section>
+
+<footer id="footer" style="background: #14092E; color: #CFCBC2">
+<div style="max-width: 1320px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 48px">
+<span aria-hidden="true" style="font-family: Anton, Impact, sans-serif; font-size: clamp(60px, 15vw, 230px); line-height: 0.85; text-transform: uppercase; color: #2A1859">Find your people</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700; color: #FFFFFF">JTLV / The Roger Chicly Center</span>
+<span>22 Allenby Street, Tel Aviv</span>
+<span>Registered charity 580764421</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 6px">Pull up</span>
+<a href="#lineup" style="color: #CFCBC2; text-decoration: none; padding: 6px 0">The lineup</a>
+<a href="#family" style="color: #CFCBC2; text-decoration: none; padding: 6px 0">Shabbat dinner</a>
+<a href="#network" style="color: #CFCBC2; text-decoration: none; padding: 6px 0">Co-work + event hall</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 700; color: #FFFFFF; margin-bottom: 6px">Contact</span>
+<a href="mailto:info@jtlv.org" style="color: #CFCBC2; text-decoration: none; padding: 6px 0">info@jtlv.org</a>
+<a href="tel:+972585651472" style="color: #CFCBC2; text-decoration: none; padding: 6px 0">Rabbi Hill 058 565 1472</a>
+<a href="tel:+972587822990" style="color: #CFCBC2; text-decoration: none; padding: 6px 0">Shiri 058 782 2990</a>
+</div>
+<form style="display: flex; flex-direction: column; gap: 10px">
+<label for="sw-email" style="font-weight: 700; color: #FFFFFF">Get the weekly drop</label>
+<input id="sw-email" type="email" placeholder="you@example.com" style="height: 50px; border: 1px solid #6E6A62; background: #14092E; color: #FFFFFF; padding: 0 14px; font-size: 14px; font-family: inherit">
+<button type="button" style="height: 50px; border: 0; background: #D4FF3A; color: #14092E; font-weight: 700; font-size: 14px; font-family: inherit; text-transform: uppercase; cursor: pointer">Sign up</button>
+</form>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function(){var el=document.getElementById('tiles');if(!el)return;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
+var hold=0,dir=1,pos=0,seen=false;
+function wait(ms){hold=performance.now()+ms}
+['pointerdown','touchstart','wheel','focusin'].forEach(function(ev){el.addEventListener(ev,function(){wait(6000)},{passive:true})});
+el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){el.scrollBy({left:166,behavior:'smooth'});wait(6000)}if(e.key==='ArrowLeft'){el.scrollBy({left:-166,behavior:'smooth'});wait(6000)}});
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){seen=en[0].isIntersecting},{threshold:.3}).observe(el)}else{seen=true}
+var last=performance.now();
+function tick(now){var dt=Math.min(50,now-last);last=now;var max=el.scrollWidth-el.clientWidth;
+ if(max>4&&seen&&now>hold&&!document.hidden){if(Math.abs(el.scrollLeft-pos)>2)pos=el.scrollLeft;pos+=dir*dt*0.035;
+  if(pos>=max){pos=max;dir=-1;wait(1400)}else if(pos<=0){pos=0;dir=1;wait(1400)}el.scrollLeft=pos}else{pos=el.scrollLeft}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);})();
+(function(){var m=document.getElementById('hd-menu'),d=document.getElementById('hd-drawer');if(!m||!d)return;
+function set(o){d.hidden=!o;m.setAttribute('aria-expanded',o?'true':'false');m.setAttribute('aria-label',o?'Close menu':'Open menu')}
+m.addEventListener('click',function(){set(d.hidden)});d.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+(function(){
+var track=document.getElementById('ss-track');if(!track)return;
+var slides=[].slice.call(track.querySelectorAll('.slide')),tabs=[].slice.call(document.querySelectorAll('.ss-tab'));
+var count=document.getElementById('ss-count'),fill=document.getElementById('ss-fill'),pauseBtn=document.getElementById('ss-pause');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cur=0,DUR=7000,t0=performance.now(),playing=!reduce,hover=false;
+function fit(){if(window.innerWidth<900){track.style.height=slides[cur].firstElementChild.offsetHeight+'px'}else{track.style.height=''}}
+function show(){fit();tabs.forEach(function(b,i){if(i===cur){b.setAttribute('aria-current','true')}else{b.removeAttribute('aria-current')}});
+ count.textContent=(cur+1)+' / '+slides.length;var tb=tabs[cur];if(tb&&tb.parentNode.scrollWidth>tb.parentNode.clientWidth){tb.parentNode.scrollTo({left:tb.offsetLeft-20,behavior:'smooth'})}}
+function go(i,user){cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:reduce?'auto':'smooth'});t0=performance.now();show();if(user)stop()}
+function stop(){playing=false;pauseBtn.textContent='▶';pauseBtn.setAttribute('aria-label','Play slideshow');fill.style.width='0'}
+function play(){playing=true;t0=performance.now();pauseBtn.textContent='❚❚';pauseBtn.setAttribute('aria-label','Pause slideshow')}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){go(i,true)})});
+document.getElementById('ss-prev').addEventListener('click',function(){go(cur-1,true)});
+document.getElementById('ss-next').addEventListener('click',function(){go(cur+1,true)});
+pauseBtn.addEventListener('click',function(){playing?stop():play()});
+track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}});
+var st;track.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;t0=performance.now();show()}},90)},{passive:true});
+['pointerdown','touchstart','wheel'].forEach(function(ev){track.addEventListener(ev,function(){if(playing)stop()},{passive:true})});
+var wrap=document.getElementById('life');wrap.addEventListener('mouseenter',function(){hover=true});wrap.addEventListener('mouseleave',function(){hover=false;t0=performance.now()});
+window.addEventListener('resize',function(){fit();track.scrollTo({left:cur*track.clientWidth})});window.addEventListener('load',fit);
+var ids=slides.map(function(s){return s.getAttribute('data-slide')});
+function jump(id){var i=ids.indexOf(id);if(i<0)return false;wrap.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});go(i,true);return true}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;if(jump(a.getAttribute('href').slice(1))){e.preventDefault()}});
+function tick(now){if(playing&&!hover&&!document.hidden){var p=(now-t0)/DUR;if(p>=1){go(cur+1,false)}else{fill.style.width=(p*100)+'%'}}else if(playing){t0=now-((parseFloat(fill.style.width)||0)/100)*DUR}requestAnimationFrame(tick)}
+show();requestAnimationFrame(tick);
+if(location.hash){jump(location.hash.slice(1))}
+})();
+
+(function(){var box=document.getElementById('hero-yt');if(!box)return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var hero=box.parentNode,START=29,ID='sMBtPKwRlrM',player;
+function size(){var W=hero.clientWidth,H=hero.clientHeight,w=Math.max(W,H*16/9)*1.18;box.style.width=w+'px';box.style.height=(w*9/16)+'px'}
+size();window.addEventListener('resize',size);
+window.onYouTubeIframeAPIReady=function(){player=new YT.Player('hero-yt-player',{videoId:ID,host:'https://www.youtube-nocookie.com',
+ playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,start:START,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3,loop:0},
+ events:{onReady:function(e){e.target.mute();e.target.playVideo();size()},
+  onStateChange:function(e){if(e.data===1){box.classList.add('on');hero.classList.add('vid-on')}if(e.data===0){e.target.seekTo(START,true);e.target.playVideo()}}}})};
+var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
