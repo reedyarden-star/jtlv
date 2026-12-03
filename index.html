@@ -535,11 +535,13 @@ var track=document.getElementById('ss-track');if(!track)return;
 var slides=[].slice.call(track.querySelectorAll('.slide')),tabs=[].slice.call(document.querySelectorAll('.ss-tab'));
 var count=document.getElementById('ss-count'),fill=document.getElementById('ss-fill'),pauseBtn=document.getElementById('ss-pause');
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var cur=0,DUR=7000,t0=performance.now(),playing=!reduce,hover=false;
+var cur=0,DUR=7000,t0=performance.now(),playing=!reduce,hover=false,inView=true;
+function narrow(){return window.innerWidth<900}
+function anchor(){if(!narrow())return;var w=document.getElementById('life'),h=document.querySelector('.hd'),r=w.getBoundingClientRect(),off=h?h.offsetHeight:0;if(r.top<off-4){window.scrollTo({top:window.scrollY+r.top-off,behavior:'auto'})}}
 function fit(){if(window.innerWidth<900){track.style.height=slides[cur].firstElementChild.offsetHeight+'px'}else{track.style.height=''}}
 function show(){fit();tabs.forEach(function(b,i){if(i===cur){b.setAttribute('aria-current','true')}else{b.removeAttribute('aria-current')}});
  count.textContent=(cur+1)+' / '+slides.length;var tb=tabs[cur];if(tb&&tb.parentNode.scrollWidth>tb.parentNode.clientWidth){tb.parentNode.scrollTo({left:tb.offsetLeft-20,behavior:'smooth'})}}
-function go(i,user){cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:reduce?'auto':'smooth'});t0=performance.now();show();if(user)stop()}
+function go(i,user){cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:reduce?'auto':'smooth'});t0=performance.now();show();if(user){stop();anchor()}}
 function stop(){playing=false;pauseBtn.textContent='▶';pauseBtn.setAttribute('aria-label','Play slideshow');fill.style.width='0'}
 function play(){playing=true;t0=performance.now();pauseBtn.textContent='❚❚';pauseBtn.setAttribute('aria-label','Pause slideshow')}
 tabs.forEach(function(b,i){b.addEventListener('click',function(){go(i,true)})});
@@ -547,15 +549,15 @@ document.getElementById('ss-prev').addEventListener('click',function(){go(cur-1,
 document.getElementById('ss-next').addEventListener('click',function(){go(cur+1,true)});
 pauseBtn.addEventListener('click',function(){playing?stop():play()});
 track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}});
-var st;track.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;t0=performance.now();show()}},90)},{passive:true});
+var st;track.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;t0=performance.now();show();anchor()}},90)},{passive:true});
 ['pointerdown','touchstart','wheel'].forEach(function(ev){track.addEventListener(ev,function(){if(playing)stop()},{passive:true})});
 var wrap=document.getElementById('life');wrap.addEventListener('mouseenter',function(){hover=true});wrap.addEventListener('mouseleave',function(){hover=false;t0=performance.now()});
 window.addEventListener('resize',function(){fit();track.scrollTo({left:cur*track.clientWidth})});window.addEventListener('load',fit);
 var ids=slides.map(function(s){return s.getAttribute('data-slide')});
 function jump(id){var i=ids.indexOf(id);if(i<0)return false;wrap.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});go(i,true);return true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;if(jump(a.getAttribute('href').slice(1))){e.preventDefault()}});
-function tick(now){if(playing&&!hover&&!document.hidden){var p=(now-t0)/DUR;if(p>=1){go(cur+1,false)}else{fill.style.width=(p*100)+'%'}}else if(playing){t0=now-((parseFloat(fill.style.width)||0)/100)*DUR}requestAnimationFrame(tick)}
-show();requestAnimationFrame(tick);
+function tick(now){if(playing&&!hover&&!document.hidden&&inView&&!narrow()){var p=(now-t0)/DUR;if(p>=1){go(cur+1,false)}else{fill.style.width=(p*100)+'%'}}else if(playing){t0=now-((parseFloat(fill.style.width)||0)/100)*DUR}requestAnimationFrame(tick)}
+show();if(narrow())stop();if('IntersectionObserver' in window){new IntersectionObserver(function(en){inView=en[0].isIntersecting;if(inView)t0=performance.now()},{threshold:.15}).observe(track)}requestAnimationFrame(tick);
 if(location.hash){jump(location.hash.slice(1))}
 })();
 
