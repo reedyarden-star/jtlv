@@ -447,13 +447,16 @@ Open in Google Maps</a>
 <span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.04em">causematch.com/JTLVChanuka5787</span>
 </div>
 <div style="flex: 1 1 360px; min-width: 0; background: #14092E; color: #F2EFE8; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #D4FF3A">2026 campaign</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #D4FF3A">Chanukah campaign / Dec 6 to 8</span>
 <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px">
-<span style="font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1">$313,307</span>
-<span style="font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase">of $360,000</span>
+<span id="cm-raised" style="font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1">$0</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase">of <span id="cm-goal">$360,000</span></span>
 </div>
-<div role="img" aria-label="87 percent of the campaign goal raised" style="height: 18px; background: #33225F; overflow: hidden">
-<div style="width: 87%; height: 100%; background: #D4FF3A"></div>
+<div id="cm-bar" role="img" aria-label="0 percent of the campaign goal raised" style="height: 18px; background: #33225F; overflow: hidden">
+<div id="cm-fill" style="width: 0%; height: 100%; background: #D4FF3A; transition: width .8s ease"></div>
+</div>
+<span id="cm-donors" style="font-family: 'Space Mono', monospace; font-size: 12px; text-transform: uppercase; color: #CFCBC2" hidden></span>
+<div hidden>
 </div>
 <p style="margin: 0; font-size: 14px; color: #CFCBC2">US gifts are tax-deductible through the Foundation for NonProfit Advancement (EIN 93-4483629). UK gifts go through JBox, charity no. 1156599, with Gift Aid.</p>
 </div>
@@ -567,6 +570,12 @@ window.onYouTubeIframeAPIReady=function(){player=new YT.Player('hero-yt-player',
   onStateChange:function(e){if(e.data===1){box.classList.add('on');hero.classList.add('vid-on')}if(e.data===0){e.target.seekTo(START,true);e.target.playVideo()}}}})};
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 })();
+
+(function(){var R=document.getElementById('cm-raised'),G=document.getElementById('cm-goal'),F=document.getElementById('cm-fill'),B=document.getElementById('cm-bar'),D=document.getElementById('cm-donors');if(!R||!F)return;
+function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function show(sum,goal,count){if(!(goal>0)||!(sum>=0))return;var p=Math.max(0,Math.min(100,sum/goal*100));R.textContent=fmt(sum);G.textContent=fmt(goal);F.style.width=(sum>0?Math.max(p,1.5):0)+'%';B.setAttribute('aria-label',Math.round(p)+' percent of the campaign goal raised');if(D&&count>0){D.textContent=count+(count==1?' donor':' donors')+' so far';D.hidden=false}}
+function load(){fetch('/api/campaign',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){show(Number(j.donationsSum),Number(j.goalValue),Number(j.donationsCount))}).catch(function(){})}
+load();setInterval(function(){if(!document.hidden)load()},60000);})();
 </script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 [build]
   publish = "."
+
+# Live campaign total: the page reads /api/campaign, which Netlify passes through to CauseMatch's public campaign data.
+[[redirects]]
+  from = "/api/campaign"
+  to = "https://causematch.com/api/public/campaign/JTLVChanuka5787"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/img/*"
   [headers.values]
