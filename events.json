@@ -1,0 +1,11 @@
+{"source": "Tickchak account 4784 (JTLV)", "pulled": "2026-12-03T15:40",
+ "tickchak": [
+  {"eid": 118294, "title": "Chanukah Friday Night Dinner", "start": "2026-12-04T19:00", "price": 149},
+  {"eid": 118651, "title": "JTLV Kiddunch Celebration", "start": "2026-12-05T13:45", "price": 80},
+  {"eid": 116876, "title": "Chanukah Casino Royal", "start": "2026-12-05T21:00", "price": 80}],
+ "coming": [
+  {"title": "How to manifest miracles", "date": "2026-12-09"},
+  {"title": "Mexican Friday Night Dinner", "date": "2026-12-11"},
+  {"title": "An evening with Rabbi Tatz", "date": "2026-12-16"},
+  {"title": "Friday Night Experience", "date": "2026-12-18"},
+  {"title": "Beyond the Mind: breathwork", "date": "2026-12-29"}]}
