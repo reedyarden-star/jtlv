@@ -56,6 +56,8 @@ img{max-width:100%}
 .hd-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone);min-width:0}
 .hd-logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
 .hd-name{font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.04em;line-height:1}
+.hd-word{display:flex;flex-direction:column;gap:4px;min-width:0}.hd-sub{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;color:#D4FF3A;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;line-height:1}
+.rc{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px;border:1px solid #33225F;background:#1E1045;padding:22px}.rc img{flex:0 1 300px;width:300px;max-width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.rc-t{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .hd-est{font-family:'Space Mono',monospace;font-size:11px;color:#A8A49B;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .hd-nav{display:flex;align-items:center;gap:26px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .hd-nav a{color:var(--bone);text-decoration:none;padding:14px 0}.hd-nav a:hover{color:var(--lime)}
@@ -69,7 +71,7 @@ img{max-width:100%}
 .hd-drawer a span{font-family:'Space Mono',monospace;font-size:16px;color:var(--lime)}
 .hd-drawer a.hd-drawer-give{background:var(--lime);color:var(--ink)}.hd-drawer a.hd-drawer-give span{color:var(--ink)}
 @media (min-width:981px){.hd-drawer{display:none}}
-@media (max-width:980px){.hd-nav{display:none}.hd-menu{display:flex}.hd-est{display:none}.hd-in{padding:10px 16px}.hd-donate{padding:15px 18px}
+@media (max-width:980px){.hd-nav{display:none}.hd-menu{display:flex}.hd-est{display:none}.hd-sub{font-size:8.6px;letter-spacing:.04em}.hd-logo{gap:9px}.hd-in{padding:10px 16px}.hd-donate{padding:15px 18px}
  .cb{justify-content:space-between;gap:10px;padding:8px 10px 8px 0;font-size:12px}
  .cb-group+.cb-group{display:inline-flex}.cb-group>span:last-child{display:inline}
  .cb-track{animation:cb 26s linear infinite}
@@ -88,12 +90,12 @@ img{max-width:100%}
 </style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #F2EFE8; background: #14092E; line-height: 1.5; overflow-x: hidden">
+<div style="font-family: Inter, system-ui, sans-serif; color: #F2EFE8; background: #14092E; line-height: 1.5; overflow-x: clip">
 
 <a class="cb" href="https://causematch.com/JTLVChanuka5787"><span class="cb-scroll"><span class="cb-track"><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span><span class="cb-group"><span>Chanukah crowdfunding campaign</span><span>✦</span><span>Sun 6 to Tues 8 December</span><span>✦</span><span>Bringing more light to Tel Aviv</span><span>✦</span></span></span></span><span class="cb-btn">Give on CauseMatch →</span></a>
 <header class="hd">
 <div class="hd-in">
-<a class="hd-logo" href="#top"><img src="img/logo.png" alt="JTLV logo" width="46" height="46"><span class="hd-name">JTLV</span><span class="hd-est">Est. 2023 / Tel Aviv</span></a>
+<a class="hd-logo" href="#top"><img src="img/logo.png" alt="JTLV logo" width="46" height="46"><span class="hd-word"><span class="hd-name">JTLV</span><span class="hd-sub">The Roger Chicly Center</span></span><span class="hd-est">Est. 2023 / Tel Aviv</span></a>
 <nav class="hd-nav" aria-label="Main"><a href="#lineup">Lineup</a><a href="#family">Shabbat</a><a href="#people">Classes</a><a href="#network">Co-work</a><a href="#story">About</a><a href="#contact">Contact</a></nav>
 <div class="hd-act"><a class="hd-donate" href="https://causematch.com/JTLVChanuka5787">Donate</a>
 <button type="button" class="hd-menu" id="hd-menu" aria-expanded="false" aria-controls="hd-drawer" aria-label="Open menu"><span></span><span></span><span></span></button></div>
@@ -478,6 +480,7 @@ Email us</a>
 <footer id="footer" style="background: #14092E; color: #CFCBC2">
 <div style="max-width: 1320px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 48px">
 <span aria-hidden="true" style="font-family: Anton, Impact, sans-serif; font-size: clamp(60px, 15vw, 230px); line-height: 0.85; text-transform: uppercase; color: #2A1859">Find your people</span>
+<div class="rc"><img src="img/roger_chicly.jpg" alt="Roger Chicly with his son" width="300" height="225" loading="lazy"><div class="rc-t"><span style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #D4FF3A">Our home</span><span style="font-family: Anton, Impact, sans-serif; font-size: clamp(34px, 5vw, 58px); line-height: 0.95; text-transform: uppercase; color: #FFFFFF">The Roger Chicly Center</span><span style="font-size: 16px; line-height: 1.5; color: #CFCBC2">22 Allenby Street, Tel Aviv. Pictured: Roger Chicly with his son.</span></div></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-weight: 700; color: #FFFFFF">JTLV / The Roger Chicly Center</span>
