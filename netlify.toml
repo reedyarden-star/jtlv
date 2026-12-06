@@ -12,3 +12,8 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/pdf/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
